@@ -13,4 +13,5 @@ This project follows `AGENTS.md` (same content applies here). Key points:
 - Inputs: positive numbers only, filter + red error hints.
 - MVP only; phase-2 features require explicit user approval.
 - UI labels and code comments in Chinese; agent-facing docs in English.
+- Directories: `docs/` (Chinese docs), `data/` (machine data; `raw/` gitignored), `references/` (textbook/standard material), `scripts/` (helpers), `lib/` = `pages/` `data/` `utils/` `services/`. New folders by content type; new `lib/` subfolder only when ≥2 files justify it.
 - Web only — Android toolchain warnings from `flutter doctor` are expected, ignore them.

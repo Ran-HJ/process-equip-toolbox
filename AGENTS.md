@@ -24,16 +24,19 @@ Not an installable package. Web target only for now (Android APK is a future opt
 - Add deps: `flutter pub add <pkg>`
 - Android SDK is NOT installed — `flutter doctor` showing red/yellow Android toolchain warnings is expected; ignore.
 
-## Code layout (as built)
+## Directory conventions (where new files/folders go)
 
-```
-lib/
-  main.dart            # MaterialApp + theme + bottom NavigationBar (4 tabs) + IndexedStack
-  pages/               # home, convert, thickness, pipe, history
-  data/                # conversion_data.dart, gb150_data.dart (allowable-stress tables)
-  utils/               # flow_math.dart, format_num.dart
-  services/            # history_service.dart
-```
+- `docs/` — Chinese docs (PRD/PLAN). Agent-facing docs stay at repo root (README/IDEA/AGENTS/CLAUDE).
+- `data/` — machine-readable formula data (CSV/JSON: allowable stress, unit factors). `data/raw/` = original photos/scans, gitignored, never committed.
+- `references/` — human-readable reference material (textbook examples, standard excerpts, ζ tables).
+- `scripts/` — helper scripts (e.g. verify_acceptance.py). Add utility scripts here, never in `lib/`.
+- `lib/` — Flutter source (created by `flutter create`), sub-layout:
+  - `pages/` — one file per screen (home, convert, thickness, pipe, history)
+  - `data/` — static data tables (conversion_data.dart, gb150_data.dart)
+  - `utils/` — pure computation helpers (flow_math.dart, format_num.dart)
+  - `services/` — storage & services (history_service.dart)
+
+New folder rule: place content by type (data vs references vs scripts vs docs); create a new `lib/` subfolder only when a clear category emerges (≥2 files) — no premature structure.
 
 ## Hard rules
 
