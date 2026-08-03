@@ -14,6 +14,7 @@ Not an installable package. Web target only for now (Android APK is a future opt
 - `docs/PRD.md` — requirements in Chinese: features, UI, formulas, **acceptance cases (Section 6) are the verification source of truth**. Do not silently change them; ask the user first.
 - `docs/PLAN.md` — execution plan in Chinese: checkpoint-based levels (关卡0–7), exact commands, verification gates. Follow its order; do not skip checkpoints.
 - `README.md` — English project overview.
+- `IDEA.md` — English project idea & key decisions (the "why" behind scope/stack choices; consult when reasoning about them).
 
 ## Tech stack & commands
 
