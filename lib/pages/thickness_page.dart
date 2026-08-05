@@ -384,9 +384,12 @@ class _ResultCardState extends State<_ResultCard> {
                       style: TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w700,
+                        // 三态：✔ 满足=绿 / ✘ 不满足=红 / 未输入名义厚度=灰（中性提示）
                         color: r.satisfied == true
                             ? const Color(0xFF2E7D32)
-                            : AppColors.error,
+                            : r.satisfied == false
+                                ? AppColors.error
+                                : AppColors.textSub,
                       ),
                     ),
                   ),
