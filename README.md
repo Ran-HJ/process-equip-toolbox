@@ -25,7 +25,7 @@ flutter build web --release    # release build → build/web/
 | File | Content |
 |---|---|
 | `docs/PRD.md` | 需求与验收用例（中文，source of truth） |
-| `docs/PLAN.md` | 关卡式执行计划 0-7（中文） |
+| `docs/PLAN.md` | 关卡式执行计划 0-11（中文，一期 0-7 已通关） |
 | `IDEA.md` | Project idea, scope & key decisions (EN) |
 | `AGENTS.md` / `CLAUDE.md` | Agent guidance (EN) |
 
@@ -42,4 +42,7 @@ flutter build web --release    # release build → build/web/
 
 ## Status
 
-Planning complete (PRD v1.2, PLAN v1.0). Development not started — see `docs/PLAN.md` for the checkpoint roadmap.
+**Phase 1 (MVP) shipped** 🎉 — all 7 acceptance cases in PRD §6 pass (34 automated tests + manual Chrome verification), deployed to GitHub Pages:
+https://1143429981-lang.github.io/process-equip-toolbox/
+
+**Phase 2 first batch** (confirmed 2026-08-05): ellipsoidal-head wall thickness (GB150) · fluid property lookup (water/air) · dark mode · wide-screen two-column layout + print styles. Roadmap: `docs/PLAN.md` checkpoints 8-11.

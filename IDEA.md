@@ -9,9 +9,10 @@ Turn the knowledge of Process Equipment & Control Engineering (GB150 pressure-ve
 
 ## Goals
 
-- [ ] MVP (v1.0): unit conversion + GB150 wall thickness + pipe pressure drop + calculation history
-- [ ] Deploy a shareable web version (course-design demos, portfolio link)
-- [ ] Later: Android APK, phase-2 features (ellipsoidal head, property lookup, LMTD, dark mode, wide-screen layout, print styles)
+- [x] MVP (v1.0): unit conversion + GB150 wall thickness + pipe pressure drop + calculation history ✅ 2026-08-04
+- [x] Deploy a shareable web version (course-design demos, portfolio link) ✅ GitHub Pages 2026-08-04
+- [ ] Phase 2 first batch (confirmed 2026-08-05): ellipsoidal head, fluid property lookup, dark mode, wide-screen layout + print styles
+- [ ] Later: LMTD estimator, PDF export, offline property library, 3D sketches, Android APK
 
 ## Key Decisions (recorded for future reference / 答辩 / 报告)
 
