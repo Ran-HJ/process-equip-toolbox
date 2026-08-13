@@ -43,6 +43,6 @@ flutter build web --release    # release build → build/web/
 ## Status
 
 **Phase 1 (MVP) shipped** 🎉 — all 7 acceptance cases in PRD §6 pass (34 automated tests + manual Chrome verification), deployed to GitHub Pages:
-https://1143429981-lang.github.io/process-equip-toolbox/
+https://Ran-HJ.github.io/process-equip-toolbox/
 
 **Phase 2 first batch** (confirmed 2026-08-05): ellipsoidal-head wall thickness (GB150) · fluid property lookup (water/air) · dark mode · wide-screen two-column layout + print styles. Roadmap: `docs/PLAN.md` checkpoints 8-11.
