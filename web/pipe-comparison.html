@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>管道压降对照 · 过控工程工具箱</title>
+<style>
+*{box-sizing:border-box}body{max-width:48rem;margin:auto;padding:1.5rem;color:#172e47;font:1rem/1.65 system-ui,sans-serif}h1{line-height:1.2}a{color:#1565c0}label{display:block;font-weight:650}select{max-width:100%;padding:.6rem;font:inherit}output{display:block;font-size:2.4rem;font-weight:700;color:#145996}section{padding:1rem 1.25rem;margin:1rem 0;background:#edf5fb;border-radius:.7rem}p{margin:.6rem 0}
+</style>
+<main>
+<button type="button" id="language" lang="zh-CN">中文</button>
+<a href="./">返回工程工具箱</a>
+<h1>同一条管线，压降增加在哪里？</h1>
+<p>固定内径 50 mm、管长 100 m、流速 1.5 m/s。流体密度为 1000 kg/m³，动力黏度为 0.001005 Pa·s。</p>
+<label for="case">选择管道工况</label>
+<select id="case"><option>光滑直管</option><option>粗糙直管</option><option>粗糙管＋4 个 90° 弯头</option></select>
+<section aria-live="polite">
+<span id="totalLabel">总压降</span><output id="total"></output>
+<p id="parts"></p><p id="inputs"></p><p id="change"></p>
+</section>
+<h2>计算依据</h2>
+<p>Re = ρvd/μ。本例处于湍流区，用 Haaland 公式求达西摩擦系数 λ。沿程压降为 λ(L/d)ρv²/2，局部压降为 Σζ·ρv²/2。每个 90° 弯头取本例给定的 ζ = 0.75。</p>
+<p>三个工况分别改变粗糙度和弯头数量。各分项独立舍入，总压降由原始数值求和。</p>
+</main>
+<script>
+// 固定教材式对照工况；单位统一为 m、s、kg、Pa。
+const diameter = 0.05, lengthM = 100, speed = 1.5, density = 1000;
+const re = density * speed * diameter / 0.001005;
+const dynamicPressure = density * speed ** 2 / 2;
+function evaluateCase(epsilonMm, elbows) {
+  const term = (epsilonMm / 1000 / diameter / 3.7) ** 1.11 + 6.9 / re;
+  const lambda = 1 / (-1.8 * Math.log10(term)) ** 2;
+  const friction = lambda * lengthM / diameter * dynamicPressure / 1000;
+  const local = elbows * 0.75 * dynamicPressure / 1000;
+  return {epsilonMm, elbows, lambda, friction, local, total: friction + local};
+}
+const cases = [evaluateCase(0,0), evaluateCase(0.05,0), evaluateCase(0.05,4)];
+const field = id => document.getElementById(id);
+// 复用同一组计算值，切换语言时只更新文案。
+const translations = [
+  ['title', 'Pipe pressure loss · Process Equip Toolbox'],
+  ['main a', 'Open the toolbox (Chinese)'],
+  ['h1', 'Where does the extra pressure loss come from?'],
+  ['main > p', 'The pipe has a 50 mm bore and a length of 100 m. Flow velocity is 1.5 m/s, fluid density is 1000 kg/m³, and dynamic viscosity is 0.001005 Pa·s.'],
+  ['label', 'Pipe configuration'],
+  ['option:nth-child(1)', 'Smooth straight pipe'],
+  ['option:nth-child(2)', 'Rough straight pipe'],
+  ['option:nth-child(3)', 'Rough pipe with four 90° elbows'],
+  ['#totalLabel', 'Total pressure loss'],
+  ['h2', 'Calculation method'],
+  ['h2 + p', 'Re = ρvd/μ. For this turbulent flow, the Haaland equation gives the Darcy friction factor λ. Pipe friction contributes λ(L/d)ρv²/2 and fittings contribute Σζ·ρv²/2. Each 90° elbow has ζ = 0.75 in this case.'],
+  ['main > p:last-child', 'Compare the first two cases to isolate roughness, then add four elbows. Each displayed value is rounded independently after calculating the total.']
+].map(([selector, en]) => {
+  const element = document.querySelector(selector);
+  return {element, en, zh: element.textContent};
+});
+const url = new URL(location.href);
+let english = url.searchParams.get('lang') !== 'zh';
+function renderLanguage() {
+  document.documentElement.lang = english ? 'en' : 'zh-CN';
+  for (const t of translations) t.element.textContent = english ? t.en : t.zh;
+  field('language').textContent = english ? '中文' : 'English';
+  field('language').lang = english ? 'zh-CN' : 'en';
+  render();
+}
+function render() {
+  const c = cases[field('case').selectedIndex];
+  field('total').textContent = c.total.toFixed(2) + ' kPa';
+  field('parts').textContent = (english ? 'Pipe friction ' : '沿程 ') + c.friction.toFixed(2) + ' kPa　' + (english ? 'Fittings ' : '局部 ') + c.local.toFixed(2) + ' kPa';
+  field('inputs').textContent = 'Re ' + Math.round(re) + '　λ ' + c.lambda.toFixed(4) + '　ε ' + c.epsilonMm + ' mm　Σζ ' + c.elbows * 0.75;
+  field('change').textContent = (english ? 'Increase over the smooth pipe: ' : '相对光滑直管增加 ') + (c.total - cases[0].total).toFixed(2) + ' kPa';
+}
+const names = ['smooth', 'rough', 'elbows'];
+field('case').selectedIndex = Math.max(0, names.indexOf(location.hash.slice(1)));
+field('case').addEventListener('change', () => {
+  history.replaceState(null, '', '#' + names[field('case').selectedIndex]);
+  render();
+});
+field('language').addEventListener('click', () => {
+  english = !english;
+  const current = new URL(location.href);
+  if (english) current.searchParams.delete('lang');
+  else current.searchParams.set('lang', 'zh');
+  history.replaceState(null, '', current.href);
+  renderLanguage();
+});
+renderLanguage();
+</script>
+</html>

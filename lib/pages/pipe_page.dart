@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../app_colors.dart';
 import '../data/fitting_data.dart';
 import '../services/history_service.dart';
+import '../services/pipe_demo.dart';
 import '../utils/flow_math.dart';
 import '../utils/format_num.dart';
 
@@ -182,6 +183,12 @@ class _PipePageState extends State<PipePage> {
         padding: const EdgeInsets.all(20),
         children: [
           // ---- 主输入 ----
+          if (pipeDemoAvailable)
+            OutlinedButton.icon(
+              onPressed: openPipeDemo,
+              icon: const Icon(Icons.compare_arrows),
+              label: const Text('演示：对照三种管道压降'),
+            ),
           _buildSection(
             '管道参数',
             children: [
