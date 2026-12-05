@@ -31,6 +31,12 @@ Open **冷却水流量与热平衡** from the pipe calculator. The module uses t
 
 For a 400 W condenser duty and a 3 K water temperature rise, the required flow is 1.9196 L/min. At an example reading of 1.92 L/min, the water-side duty is 400.0762 W, or 0.019% above the reference. Static analysis, 36 tests, the Web build, and the Chrome calculation-to-pipe workflow passed. [Worked example](references/condenser-cooling-water.md)
 
+## Pump and pipe-network operating point
+
+Open **泵与管网工作点** from the pipe calculator. Enter pump data as flow–head pairs in L/min and m, one pair per line. The system curve combines the existing pipe-loss model, static head, and equipment loss scaled from a reference flow. The solver intersects the system curve with the piecewise-linear pump curve within the supplied flow range. A design flow transferred from the cooling-water calculator is available for comparison.
+
+The refrigeration test-rig example uses a 60 kPa equipment-loss estimate at 2 L/min and an illustrative pump curve. The curves intersect at 2 L/min and 6.1454 m, above the cooling-water design flow of 1.9196 L/min. Static analysis, 38 tests, the release build, and the Chrome workflow passed. [Worked example](references/pump-working-point.md)
+
 ## Run locally
 
 ```sh

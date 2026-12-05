@@ -8,6 +8,8 @@ import '../services/pipe_demo.dart';
 import '../utils/flow_math.dart';
 import '../utils/format_num.dart';
 import 'cooling_water_page.dart';
+import 'pump_page.dart';
+import '../utils/pump_math.dart';
 
 /// 管道压降 Tab（PRD §3.4）
 /// 主输入 + 高级选项（管件数量→Σζ 或手输）+ 结果卡片
@@ -20,6 +22,7 @@ class PipePage extends StatefulWidget {
 
 class _PipePageState extends State<PipePage> {
   int _resultRevision = 0;
+  double? _coolingDesignFlow;
 
   Future<void> _openCoolingWater() async {
     final input = await Navigator.of(context).push<({double flowM3h, double density})>(
@@ -28,6 +31,7 @@ class _PipePageState extends State<PipePage> {
     if (!mounted || input == null) return;
     setState(() {
       _useFlow = true;
+      _coolingDesignFlow = input.flowM3h * (1000 / 60);
       _qCtrl.text = input.flowM3h.toString();
       _rhoCtrl.text = input.density.toString();
       _resultRevision++;
@@ -69,6 +73,21 @@ class _PipePageState extends State<PipePage> {
 
   double? _parse(TextEditingController c) => double.tryParse(c.text.trim());
 
+  void _openPump() {
+    final error = _validate(requireFlow: false);
+    Navigator.of(context).push<void>(MaterialPageRoute(
+      builder: (_) => PumpPage(
+        inputError: error,
+        network: error != null ? null : PipeNetwork(
+          _parse(_dCtrl)!, _parse(_lCtrl)!, _parse(_rhoCtrl)!,
+          _parse(_muCtrl)!, _parse(_epsCtrl)!,
+          _parse(_manualZetaCtrl) ?? _autoSumZeta,
+        ),
+        designFlow: _coolingDesignFlow,
+      ),
+    ));
+  }
+
   /// 自动累加的 Σζ
   double get _autoSumZeta {
     var sum = 0.0;
@@ -80,7 +99,7 @@ class _PipePageState extends State<PipePage> {
   }
 
   /// 输入合法校验
-  String? _validate() {
+  String? _validate({bool requireFlow = true}) {
     final d = _parse(_dCtrl);
     final l = _parse(_lCtrl);
     final v = _parse(_vCtrl);
@@ -89,16 +108,16 @@ class _PipePageState extends State<PipePage> {
     final mu = _parse(_muCtrl);
     final eps = _parse(_epsCtrl);
 
-    if (d == null || d <= 0) return '内径 d 需为正数';
-    if (l == null || l <= 0) return '管长 L 需为正数';
-    if (_useFlow) {
+    if (d == null || !d.isFinite || d <= 0) return '内径 d 需为正数';
+    if (l == null || !l.isFinite || l <= 0) return '管长 L 需为正数';
+    if (requireFlow && _useFlow) {
       if (q == null || q <= 0) return '流量 Q 需为正数';
-    } else {
+    } else if (requireFlow) {
       if (v == null || v <= 0) return '流速 v 需为正数';
     }
-    if (rho == null || rho <= 0) return '密度 ρ 需为正数';
-    if (mu == null || mu <= 0) return '动力粘度 μ 需为正数';
-    if (eps == null || eps < 0) return '粗糙度 ε 需 ≥ 0';
+    if (rho == null || !rho.isFinite || rho <= 0) return '密度 ρ 需为正数';
+    if (mu == null || !mu.isFinite || mu <= 0) return '动力粘度 μ 需为正数';
+    if (eps == null || !eps.isFinite || eps < 0) return '粗糙度 ε 需 ≥ 0';
 
     // 管件数量：必须是非负整数
     for (var i = 0; i < fittingZetaTable.length; i++) {
@@ -112,7 +131,7 @@ class _PipePageState extends State<PipePage> {
     final mt = _manualZetaCtrl.text.trim();
     if (mt.isNotEmpty) {
       final z = double.tryParse(mt);
-      if (z == null || z < 0) return '总 Σζ 需 ≥ 0';
+      if (z == null || !z.isFinite || z < 0) return '总 Σζ 需 ≥ 0';
     }
     return null;
   }
@@ -201,6 +220,10 @@ class _PipePageState extends State<PipePage> {
           OutlinedButton(
             onPressed: _openCoolingWater,
             child: const Text('冷却水流量与热平衡'),
+          ),
+          OutlinedButton(
+            onPressed: _openPump,
+            child: const Text('泵与管网工作点'),
           ),
           if (pipeDemoAvailable)
             OutlinedButton.icon(
