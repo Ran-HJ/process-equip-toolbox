@@ -17,6 +17,7 @@
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="过控工程工具箱 · 工程计算与过程控制仿真">
 
@@ -31,16 +32,66 @@
 
   <title>过控工程工具箱</title>
   <link rel="manifest" href="manifest.json">
+  <style>
+    body { margin: 0; background: #f5f7fa; }
+    #startup {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #f5f7fa;
+      color: #101c31;
+      font: 16px/1.6 system-ui, sans-serif;
+      text-align: center;
+    }
+    #startup h1 { font-size: clamp(24px, 5vw, 36px); margin: 0 0 12px; }
+    #startup p { margin: 0 0 12px; color: #526078; }
+    #startup button {
+      padding: 8px 18px;
+      border: 1px solid #1565c0;
+      border-radius: 20px;
+      background: white;
+      color: #1565c0;
+      cursor: pointer;
+      font: inherit;
+    }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
-  <script src="flutter_bootstrap.js" async></script>
+  <main id="startup">
+    <div>
+      <h1>过控工程工具箱</h1>
+      <p id="startup-status" role="status">正在加载工程计算与过程控制仿真…</p>
+      <button id="startup-retry" type="button" hidden>重试</button>
+      <noscript>请启用 JavaScript 后重新打开工具箱。</noscript>
+    </div>
+  </main>
+  <script>
+    const startup = document.getElementById('startup');
+    const startupStatus = document.getElementById('startup-status');
+    const startupRetry = document.getElementById('startup-retry');
+    function showStartupRetry(message) {
+      startupStatus.textContent = message;
+      startupRetry.hidden = false;
+    }
+    startupRetry.addEventListener('click', () => location.reload());
+    const startupTimer = setTimeout(() => {
+      showStartupRetry('加载时间较长，可继续等待或重试。');
+    }, 15000);
+    window.addEventListener('flutter-first-frame', () => {
+      clearTimeout(startupTimer);
+      startup.remove();
+    }, { once: true });
+    const bootstrap = document.createElement('script');
+    bootstrap.src = 'flutter_bootstrap.js';
+    bootstrap.async = true;
+    bootstrap.addEventListener('error', () => {
+      clearTimeout(startupTimer);
+      showStartupRetry('启动资源加载失败，请重试。');
+    });
+    document.body.appendChild(bootstrap);
+  </script>
 </body>
 </html>
