@@ -17,14 +17,14 @@ class PipePage extends StatefulWidget {
   const PipePage({super.key});
 
   @override
-  State<PipePage> createState() => _PipePageState();
+  State<PipePage> createState() => PipePageState();
 }
 
-class _PipePageState extends State<PipePage> {
+class PipePageState extends State<PipePage> {
   int _resultRevision = 0;
   double? _coolingDesignFlow;
 
-  Future<void> _openCoolingWater() async {
+  Future<void> openCoolingWater() async {
     final input = await Navigator.of(context).push<({double flowM3h, double density})>(
       MaterialPageRoute(builder: (_) => const CoolingWaterPage()),
     );
@@ -73,7 +73,7 @@ class _PipePageState extends State<PipePage> {
 
   double? _parse(TextEditingController c) => double.tryParse(c.text.trim());
 
-  void _openPump() {
+  void openPump() {
     final error = _validate(requireFlow: false);
     Navigator.of(context).push<void>(MaterialPageRoute(
       builder: (_) => PumpPage(
@@ -218,11 +218,11 @@ class _PipePageState extends State<PipePage> {
         children: [
           // ---- 主输入 ----
           OutlinedButton(
-            onPressed: _openCoolingWater,
+            onPressed: openCoolingWater,
             child: const Text('冷却水流量与热平衡'),
           ),
           OutlinedButton(
-            onPressed: _openPump,
+            onPressed: openPump,
             child: const Text('泵与管网工作点'),
           ),
           if (pipeDemoAvailable)

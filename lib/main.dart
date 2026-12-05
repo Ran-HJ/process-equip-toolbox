@@ -23,8 +23,22 @@ class ProEquipToolboxApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
+        fontFamilyFallback: const ['Toolbox Sans SC'],
         colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
         scaffoldBackgroundColor: AppColors.background,
+        inputDecorationTheme: InputDecorationTheme(
+          filled: true,
+          fillColor: Colors.white,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14),
+            borderSide: const BorderSide(color: Color(0xffdce3ef)),
+          ),
+        ),
+        filledButtonTheme: FilledButtonThemeData(
+          style: FilledButton.styleFrom(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+          ),
+        ),
         appBarTheme: const AppBarTheme(
           backgroundColor: AppColors.card,
           foregroundColor: AppColors.textMain,
@@ -55,6 +69,20 @@ class MainShell extends StatefulWidget {
 
 class _MainShellState extends State<MainShell> {
   int _currentIndex = 0;
+  bool _english = false;
+  final _pipeKey = GlobalKey<PipePageState>();
+
+  void _select(int index) => setState(() => _currentIndex = index);
+
+  void _openPipeTool(void Function(PipePageState) open) {
+    _select(MainShell.pipeIndex);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final page = _pipeKey.currentState;
+      if (mounted && page != null && _currentIndex == MainShell.pipeIndex) {
+        open(page);
+      }
+    });
+  }
 
   @override
   void initState() {
@@ -65,46 +93,60 @@ class _MainShellState extends State<MainShell> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    final shell = Scaffold(
       body: IndexedStack(
         index: _currentIndex,
         children: [
-          HomePage(onNavigate: (index) => setState(() => _currentIndex = index)),
+          HomePage(
+            onNavigate: _select,
+            onCoolingWater: () =>
+                _openPipeTool((page) => page.openCoolingWater()),
+            onPump: () => _openPipeTool((page) => page.openPump()),
+            english: _english,
+            onLanguage: () => setState(() => _english = !_english),
+          ),
           const ConvertPage(),
           const ThicknessPage(),
-          const PipePage(),
+          PipePage(key: _pipeKey),
           const HistoryPage(),
         ],
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _currentIndex,
-        onDestinationSelected: (index) => setState(() => _currentIndex = index),
-        destinations: const [
+        backgroundColor: Colors.white,
+        height: 65,
+        onDestinationSelected: _select,
+        destinations: [
           NavigationDestination(
             icon: Icon(Icons.home_outlined),
             selectedIcon: Icon(Icons.home),
-            label: '首页',
+            label: _english ? 'Home' : '首页',
           ),
           NavigationDestination(
             icon: Icon(Icons.swap_horiz),
-            label: '换算',
+            label: _english ? 'Units' : '换算',
           ),
           NavigationDestination(
             icon: Icon(Icons.straighten),
-            label: '壁厚',
+            label: _english ? 'Thickness' : '壁厚',
           ),
           NavigationDestination(
             icon: Icon(Icons.water_drop_outlined),
             selectedIcon: Icon(Icons.water_drop),
-            label: '管道',
+            label: _english ? 'Pipes' : '管道',
           ),
           NavigationDestination(
             icon: Icon(Icons.history_outlined),
             selectedIcon: Icon(Icons.history),
-            label: '历史',
+            label: _english ? 'History' : '历史',
           ),
         ],
       ),
+    );
+    return Title(
+      title: _english ? 'Process Equip Toolbox' : '过控工程工具箱',
+      color: AppColors.primary,
+      child: shell,
     );
   }
 }

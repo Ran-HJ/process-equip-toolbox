@@ -1,11 +1,11 @@
 {
-    "name": "process_equip_toolbox",
-    "short_name": "process_equip_toolbox",
+    "name": "过控工程工具箱",
+    "short_name": "过控工具箱",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "工程计算与过程控制仿真",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

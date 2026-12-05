@@ -6,16 +6,16 @@ abstract final class AppColors {
   static const Color primary = Color(0xFF1565C0);
 
   /// 页面背景
-  static const Color background = Color(0xFFFAFAFA);
+  static const Color background = Color(0xFFF5F7FA);
 
   /// 卡片背景
   static const Color card = Color(0xFFFFFFFF);
 
   /// 主文字
-  static const Color textMain = Color(0xFF212121);
+  static const Color textMain = Color(0xFF101C31);
 
   /// 辅助文字
-  static const Color textSub = Color(0xFF757575);
+  static const Color textSub = Color(0xFF526078);
 
   /// 错误提示
   static const Color error = Color(0xFFD32F2F);
