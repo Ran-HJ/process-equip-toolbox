@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md)
 
-A browser-based toolbox for unit conversion, pipe pressure loss, and wall thickness calculations for internally pressurized cylinders. Calculation records stay in the browser and can be exported as text.
+A browser-based engineering toolbox that connects cooling-water heat balance, pipe-network resistance, and pump operating-point calculations. A specified heat load and water temperature rise determine the design flow. The pipe-loss model generates a system head curve, and its intersection with the supplied pump curve gives the operating point. The toolbox also supports unit conversion, wall thickness calculations for internally pressurized cylinders, and local calculation records with text export.
 
 [Open the toolbox](https://ran-hj.github.io/process-equip-toolbox/) · [Pipe pressure loss example](https://ran-hj.github.io/process-equip-toolbox/pipe-comparison.html#elbows)
 
@@ -36,6 +36,10 @@ For a 400 W condenser duty and a 3 K water temperature rise, the required flow i
 Open **泵与管网工作点** from the pipe calculator. Enter pump data as flow–head pairs in L/min and m, one pair per line. The system curve combines the existing pipe-loss model, static head, and equipment loss scaled from a reference flow. The solver intersects the system curve with the piecewise-linear pump curve within the supplied flow range. A design flow transferred from the cooling-water calculator is available for comparison.
 
 The refrigeration test-rig example uses a 60 kPa equipment-loss estimate at 2 L/min and an illustrative pump curve. The curves intersect at 2 L/min and 6.1454 m, above the cooling-water design flow of 1.9196 L/min. Static analysis, 38 tests, the release build, and the Chrome workflow passed. [Worked example](references/pump-working-point.md)
+
+## Planned work
+
+The next module will simulate closed-loop temperature control for the refrigeration test rig. A step change in heat load will be used to compare open-loop and PI-controlled responses. Settling time, steady-state error, and actuator saturation will be checked against a reference case from the existing MATLAB model.
 
 ## Run locally
 
