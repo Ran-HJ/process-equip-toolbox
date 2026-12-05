@@ -6,6 +6,10 @@ A browser-based engineering toolbox that connects cooling-water heat balance, pi
 
 [Open the toolbox](https://ran-hj.github.io/process-equip-toolbox/) · [Pipe pressure loss example](https://ran-hj.github.io/process-equip-toolbox/pipe-comparison.html#elbows)
 
+## Featured case: refrigeration test-rig cooling loop
+
+Open **制冷实验台冷却水回路设计** from the home page. The case combines the sensible heat balance with the pump and pipe-network intersection. At a fixed 3 K water temperature rise, the 400 W baseline requires 1.9196 L/min, while the 450 W case requires 2.1596 L/min. The illustrative pump delivers 2 L/min at 6.1454 m, giving a flow-limited duty of 416.746 W. Change the increased load to test another condition, then export a TXT calculation sheet with the inputs, equations, and results. [Worked case](references/cooling-loop-design.md)
+
 ## Calculation methods
 
 - **Pipe flow.** The Reynolds number determines the flow regime. For turbulent flow, the Haaland equation gives the Darcy friction factor as a function of Reynolds number and relative roughness. The total pressure loss is the sum of pipe friction and local losses at fittings. [Implementation](lib/utils/flow_math.dart) · [Tests](test/pipe_test.dart)

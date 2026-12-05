@@ -6,6 +6,10 @@
 
 [打开工具箱](https://ran-hj.github.io/process-equip-toolbox/) · [管道压降对照算例](https://ran-hj.github.io/process-equip-toolbox/pipe-comparison.html#elbows)
 
+## 完整算例：制冷实验台冷却水回路设计
+
+从首页打开算例，联立水侧显热平衡和泵与管网工作点。在固定 3 K 水温升下，400 W 基准工况需要 1.9196 L/min，450 W 增负荷工况需要 2.1596 L/min。演示泵的工作点为 2 L/min、6.1454 m，对应流量约束下的热负荷上限 416.746 W。修改增负荷可比较其他工况，并导出含输入、公式和结果的 TXT 计算书。[算例与复算过程](references/cooling-loop-design.md)
+
 ## 计算方法
 
 - **管道压降**　根据雷诺数判定流态。湍流工况采用 Haaland 公式，由雷诺数和相对粗糙度求达西摩擦系数。沿程压降与各管件的局部压降之和为总压降。[计算实现](lib/utils/flow_math.dart) · [测试用例](test/pipe_test.dart)

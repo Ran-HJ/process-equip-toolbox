@@ -4,6 +4,7 @@ import '../app_colors.dart';
 import '../main.dart';
 import '../services/history_service.dart';
 import 'temperature_control_page.dart';
+import 'cooling_loop_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({
@@ -131,6 +132,21 @@ class HomePage extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 32),
+                _EntryCard(
+                  icon: Icons.science_outlined,
+                  title: t(
+                    '制冷实验台冷却水回路设计',
+                    'Refrigeration test-rig cooling loop',
+                  ),
+                  subtitle: t(
+                    '对比热负荷、核对临界流量并导出计算书',
+                    'Compare loads, find the duty limit, and export the calculation',
+                  ),
+                  onTap: () => Navigator.of(context).push<void>(
+                    MaterialPageRoute(builder: (_) => const CoolingLoopPage()),
+                  ),
+                ),
+                const SizedBox(height: 24),
                 _SectionTitle(t('冷却水与管路', 'Cooling-water workflow')),
                 _ToolGroup(
                   wide: wide,
