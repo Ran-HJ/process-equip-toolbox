@@ -7,6 +7,7 @@ import '../services/history_service.dart';
 import '../services/pipe_demo.dart';
 import '../utils/flow_math.dart';
 import '../utils/format_num.dart';
+import 'cooling_water_page.dart';
 
 /// 管道压降 Tab（PRD §3.4）
 /// 主输入 + 高级选项（管件数量→Σζ 或手输）+ 结果卡片
@@ -18,6 +19,20 @@ class PipePage extends StatefulWidget {
 }
 
 class _PipePageState extends State<PipePage> {
+  int _resultRevision = 0;
+
+  Future<void> _openCoolingWater() async {
+    final input = await Navigator.of(context).push<({double flowM3h, double density})>(
+      MaterialPageRoute(builder: (_) => const CoolingWaterPage()),
+    );
+    if (!mounted || input == null) return;
+    setState(() {
+      _useFlow = true;
+      _qCtrl.text = input.flowM3h.toString();
+      _rhoCtrl.text = input.density.toString();
+      _resultRevision++;
+    });
+  }
   /// 输入模式：流速 v 或 流量 Q（二选一）
   bool _useFlow = false;
 
@@ -183,6 +198,10 @@ class _PipePageState extends State<PipePage> {
         padding: const EdgeInsets.all(20),
         children: [
           // ---- 主输入 ----
+          OutlinedButton(
+            onPressed: _openCoolingWater,
+            child: const Text('冷却水流量与热平衡'),
+          ),
           if (pipeDemoAvailable)
             OutlinedButton.icon(
               onPressed: openPipeDemo,
@@ -298,7 +317,7 @@ class _PipePageState extends State<PipePage> {
           _buildSection(
             '计算结果',
             children: [
-              _ResultCard(onCompute: _compute),
+              _ResultCard(key: ValueKey(_resultRevision), onCompute: _compute),
               const SizedBox(height: 12),
               Row(
                 children: [
@@ -381,7 +400,7 @@ class _PipePageState extends State<PipePage> {
 
 /// 结果卡片：v（若输流量）/ Re / 流态 / λ / Σζ / Δp
 class _ResultCard extends StatefulWidget {
-  const _ResultCard({required this.onCompute});
+  const _ResultCard({super.key, required this.onCompute});
 
   final PipeFlowResult? Function() onCompute;
 

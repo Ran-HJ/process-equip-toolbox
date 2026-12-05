@@ -25,6 +25,12 @@ Each elbow has a loss coefficient of 0.75. Together they add 4 × 0.75 × 1000 �
 
 **Release verification (2026-12-05).** Static analysis, 34 tests, and the Web build passed with Flutter 3.44.8 and Dart 3.12.2. Chrome reproduced all three reference values. [Release record](https://github.com/Ran-HJ/process-equip-toolbox/actions/runs/47498276062)
 
+## Cooling-water flow and heat balance
+
+Open **冷却水流量与热平衡** from the pipe calculator. The module uses the steady-state sensible heat balance P = ρq cₚ ΔT to size the cooling-water flow. An entered flow reading gives the water-side heat duty and its signed deviation from the reference duty. The calculated flow and water density transfer directly to the pipe calculator.
+
+For a 400 W condenser duty and a 3 K water temperature rise, the required flow is 1.9196 L/min. At an example reading of 1.92 L/min, the water-side duty is 400.0762 W, or 0.019% above the reference. Static analysis, 36 tests, the Web build, and the Chrome calculation-to-pipe workflow passed. [Worked example](references/condenser-cooling-water.md)
+
 ## Run locally
 
 ```sh
