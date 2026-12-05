@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-过控工程工具箱面向过程装备与控制工程课程，支持单位换算、内压圆筒壁厚计算和管道压降计算。计算记录保存在浏览器本地，可导出为文本计算书。
+工具箱支持单位换算、管道压降和内压圆筒壁厚计算。计算记录保存在浏览器本地，可导出为文本计算书。
 
 [打开工具箱](https://ran-hj.github.io/process-equip-toolbox/) · [管道压降对照算例](https://ran-hj.github.io/process-equip-toolbox/pipe-comparison.html#elbows)
 
@@ -13,7 +13,7 @@
 
 ## 管道压降对照算例
 
-管长 100 m，内径 50 mm，流速 1.5 m/s，流体密度 1000 kg/m³，动力黏度 0.001005 Pa·s。保持上述条件相同，依次改变管壁粗糙度和弯头数量，分别考察两者对总压降的影响。
+管长 100 m，内径 50 mm，流速 1.5 m/s，流体密度 1000 kg/m³，动力黏度 0.001005 Pa·s。
 
 | 工况 | 沿程压降（kPa） | 局部压降（kPa） | 总压降（kPa） |
 |---|---:|---:|---:|
@@ -21,9 +21,9 @@
 | 粗糙度为 0.05 mm 的直管 | 50.87 | 0.00 | 50.87 |
 | 同一粗糙管加四个 90° 弯头 | 50.87 | 3.38 | 54.24 |
 
-四个弯头的局部压降为 3.375 kPa。表中各列均由未舍入的计算值独立取至小数点后两位。[参考验算](scripts/verify_acceptance.py) · [验收用例](docs/PRD.md)
+每个弯头的局部阻力系数取 0.75，四个弯头产生的压降为 4 × 0.75 × 1000 × 1.5² / 2 = 3375 Pa。总压降按未舍入值计算。[参考验算](scripts/verify_acceptance.py) · [验收用例](docs/PRD.md)
 
-2026 年 12 月 5 日发布版本通过静态检查、全部 34 项测试及 Web 构建，验证环境为 Flutter 3.44.8 和 Dart 3.12.2。通过 Chrome 从线上管道页进入算例，三种工况的读数均与参考验算一致。[发布记录](https://github.com/Ran-HJ/process-equip-toolbox/actions/runs/47498276062)
+**发布验证（2026-12-05）**　在 Flutter 3.44.8、Dart 3.12.2 环境下，静态检查、34 项测试和 Web 构建均通过。Chrome 实测的三组压降与表中数值一致。[发布记录](https://github.com/Ran-HJ/process-equip-toolbox/actions/runs/47498276062)
 
 ## 本地运行
 

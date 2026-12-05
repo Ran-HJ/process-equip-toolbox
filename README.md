@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md)
 
-Process Equip Toolbox is a browser-based calculator for process equipment and control engineering coursework. It supports unit conversion, wall thickness calculations for internally pressurized cylinders, and pipe pressure loss calculations. Calculation records are stored locally and can be exported as text.
+A browser-based toolbox for unit conversion, pipe pressure loss, and wall thickness calculations for internally pressurized cylinders. Calculation records stay in the browser and can be exported as text.
 
 [Open the toolbox](https://ran-hj.github.io/process-equip-toolbox/) · [Pipe pressure loss example](https://ran-hj.github.io/process-equip-toolbox/pipe-comparison.html#elbows)
 
@@ -13,7 +13,7 @@ Process Equip Toolbox is a browser-based calculator for process equipment and co
 
 ## Reference case
 
-A 100 m pipe with a 50 mm internal diameter carries fluid at 1.5 m/s. Fluid density is 1000 kg/m³ and dynamic viscosity is 0.001005 Pa·s. Holding these quantities fixed isolates the contributions of wall roughness and fittings.
+A 100 m pipe with a 50 mm internal diameter carries fluid at 1.5 m/s. Fluid density is 1000 kg/m³ and dynamic viscosity is 0.001005 Pa·s.
 
 | Configuration | Pipe friction (kPa) | Local loss (kPa) | Total loss (kPa) |
 |---|---:|---:|---:|
@@ -21,9 +21,9 @@ A 100 m pipe with a 50 mm internal diameter carries fluid at 1.5 m/s. Fluid dens
 | Straight pipe with 0.05 mm roughness | 50.87 | 0.00 | 50.87 |
 | Same rough pipe with four 90° elbows | 50.87 | 3.38 | 54.24 |
 
-The four elbows contribute 3.375 kPa before rounding. Each column is rounded independently from the underlying calculation. [Reference calculation](scripts/verify_acceptance.py) · [Acceptance criteria](docs/PRD.md)
+Each elbow has a loss coefficient of 0.75. Together they add 4 × 0.75 × 1000 × 1.5² / 2 = 3375 Pa. Totals are calculated before rounding. [Reference calculation](scripts/verify_acceptance.py) · [Acceptance criteria](docs/PRD.md)
 
-The December 5, 2026 release passed static analysis, all 34 release tests, and a Web build with Flutter 3.44.8 and Dart 3.12.2. All three configurations were verified in Chrome through the published pipe calculator. [Release record](https://github.com/Ran-HJ/process-equip-toolbox/actions/runs/47498276062)
+**Release verification (2026-12-05).** Static analysis, 34 tests, and the Web build passed with Flutter 3.44.8 and Dart 3.12.2. Chrome reproduced all three reference values. [Release record](https://github.com/Ran-HJ/process-equip-toolbox/actions/runs/47498276062)
 
 ## Run locally
 
