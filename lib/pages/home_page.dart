@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../app_colors.dart';
 import '../main.dart';
 import '../services/history_service.dart';
+import 'temperature_control_page.dart';
 
 /// 欢迎首页（PRD §3.1）
 /// 顶部标题 + 4 个大图标卡片入口 + 最近计算记录（占位）
@@ -65,6 +66,15 @@ class HomePage extends StatelessWidget {
               title: '计算历史',
               subtitle: '记录 · 导出 txt',
               onTap: () => onNavigate(MainShell.historyIndex),
+            ),
+            const SizedBox(height: 12),
+            _EntryCard(
+              icon: Icons.thermostat,
+              title: '温度闭环仿真',
+              subtitle: '制冷实验台 · 热负荷阶跃 · 开环与 PI',
+              onTap: () => Navigator.of(context).push<void>(MaterialPageRoute(
+                builder: (_) => const TemperatureControlPage(),
+              )),
             ),
             const SizedBox(height: 32),
 

@@ -37,9 +37,11 @@ Open **泵与管网工作点** from the pipe calculator. Enter pump data as flow
 
 The refrigeration test-rig example uses a 60 kPa equipment-loss estimate at 2 L/min and an illustrative pump curve. The curves intersect at 2 L/min and 6.1454 m, above the cooling-water design flow of 1.9196 L/min. Static analysis, 38 tests, the release build, and the Chrome workflow passed. [Worked example](references/pump-working-point.md)
 
-## Planned work
+## Temperature-control simulation
 
-The next module will simulate closed-loop temperature control for the refrigeration test rig. A step change in heat load will be used to compare open-loop and PI-controlled responses. Settling time, steady-state error, and actuator saturation will be checked against a reference case from the existing MATLAB model.
+The home page opens **温度闭环仿真**, a reduced-order coolant-tank model derived from the refrigeration test rig. It compares fixed heater power with bounded PI control after +50 W and +300 W heat-load steps. For +50 W, PI settles to within ±0.1 °C after 6038 s, with a late-window error of +0.0024 °C. For +300 W, the heater spends 13078 s at its lower limit and the late-window error is +4.1197 °C.
+
+The Dart results agree with the MATLAB reference. Static analysis, 40 tests, and the Web release build passed. [Model and worked cases](references/temperature-control.md) · [MATLAB verification](scripts/verify_temperature_control.m)
 
 ## Run locally
 
